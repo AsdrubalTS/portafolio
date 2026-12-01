@@ -1,2 +1,2 @@
--r base.txt
+-r production.txt
 ruff>=0.8

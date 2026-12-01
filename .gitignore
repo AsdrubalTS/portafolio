@@ -6,3 +6,5 @@ db.sqlite3
 media/
 staticfiles/
 .ruff_cache/
+.vercel/
+.env.local

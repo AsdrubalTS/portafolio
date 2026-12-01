@@ -54,9 +54,33 @@ En desarrollo, los mensajes del formulario de contacto se imprimen en la consola
 .\.venv\Scripts\ruff format .
 ```
 
-## Producción
+## Despliegue en Vercel
 
-Instala `requirements/production.txt` (o `requirements.txt`) y define las variables de
-`.env.example`, en especial `DJANGO_SETTINGS_MODULE=config.settings.production`,
-`DJANGO_SECRET_KEY` y `DJANGO_ALLOWED_HOSTS`. Luego ejecuta `manage.py collectstatic`.
-Para enviar correos reales, configura `MAILERS` en `config/settings/production.py` con tu proveedor SMTP.
+Vercel detecta Django por `manage.py`, instala `requirements.txt`, ejecuta `collectstatic`
+durante el build y sirve los estáticos desde su CDN. Como no conserva archivos en disco,
+la base de datos y las imágenes viven en servicios externos:
+
+| Necesidad | Servicio | Variables |
+|---|---|---|
+| Base de datos | PostgreSQL en [Neon](https://neon.tech) (integración desde Vercel > Storage) | `DATABASE_URL` |
+| Imágenes de proyectos | Bucket compatible con S3 (Cloudflare R2, AWS S3...) | `MEDIA_*` |
+| Formulario de contacto | SMTP (p. ej. Gmail con contraseña de aplicación) | `EMAIL_*` |
+
+Pasos:
+
+1. Importa el repositorio en Vercel (Add New > Project) sin cambiar la configuración del build.
+2. En Storage, conecta una base de datos Neon: Vercel define `DATABASE_URL`.
+3. En Settings > Environment Variables, agrega las variables de `.env.example`
+   (como mínimo `DJANGO_SETTINGS_MODULE`, `DJANGO_SECRET_KEY` y las de `EMAIL_*`) y vuelve a desplegar.
+4. Crea las tablas y el superusuario desde tu PC, apuntando a Neon:
+
+   ```powershell
+   $env:DATABASE_URL = "postgresql://...?sslmode=require"   # URL de Neon
+   .\.venv\Scripts\python manage.py migrate
+   .\.venv\Scripts\python manage.py createsuperuser
+   Remove-Item Env:DATABASE_URL
+   ```
+
+Repite el paso 4 (solo `migrate`) cada vez que agregues migraciones. Los dominios
+`*.vercel.app` se permiten automáticamente; para un dominio propio, agrégalo a
+`DJANGO_ALLOWED_HOSTS`.

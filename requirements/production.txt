@@ -1,3 +1,4 @@
 -r base.txt
-gunicorn>=23.0
-whitenoise>=6.8
+psycopg[binary]>=3.3
+django-storages[s3]>=1.14
+whitenoise>=6.12
