@@ -1,0 +1,69 @@
+<section id="contact" class="contact section">
+
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Contacto</h2>
+    <p>¿Tienes una propuesta o una pregunta? Escríbeme.</p>
+  </div>
+
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+
+      <div class="col-lg-5">
+        <div class="info-box">
+          <h3>Información de contacto</h3>
+          <p>Respondo normalmente en uno o dos días.</p>
+
+          <div class="info-item">
+            <div class="icon-box"><i class="bi bi-geo-alt"></i></div>
+            <div class="content">
+              <h4>Ubicación</h4>
+              <p>{{ perfil.ubicacion }}</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="icon-box"><i class="bi bi-envelope"></i></div>
+            <div class="content">
+              <h4>Correo</h4>
+              <p><a href="mailto:{{ perfil.email }}">{{ perfil.email }}</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="contact-form">
+          <h3>Envíame un mensaje</h3>
+
+          {% include "partials/_messages.html" %}
+
+          <form action="{% url 'contacto:enviar' %}" method="post" novalidate>
+            {% csrf_token %}
+            {% if form_contacto.non_field_errors %}
+              <div class="alert alert-danger">{{ form_contacto.non_field_errors }}</div>
+            {% endif %}
+            <div class="row gy-4">
+              <div class="col-md-6">
+                {% include "partials/_campo.html" with campo=form_contacto.nombre tipo="text" %}
+              </div>
+              <div class="col-md-6">
+                {% include "partials/_campo.html" with campo=form_contacto.email tipo="email" %}
+              </div>
+              <div class="col-12">
+                {% include "partials/_campo.html" with campo=form_contacto.asunto tipo="text" %}
+              </div>
+              <div class="col-12">
+                {% include "partials/_campo.html" with campo=form_contacto.mensaje tipo="textarea" %}
+              </div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn">Enviar mensaje</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>

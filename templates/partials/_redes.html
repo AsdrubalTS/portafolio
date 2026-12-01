@@ -1,0 +1,5 @@
+<div class="{{ clase|default:'social-links' }}">
+  {% for red in perfil.redes %}
+    <a href="{{ red.url }}" target="_blank" rel="noopener" aria-label="{{ red.nombre }}"><i class="bi {{ red.icono }}"></i></a>
+  {% endfor %}
+</div>

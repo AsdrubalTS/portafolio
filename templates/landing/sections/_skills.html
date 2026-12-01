@@ -1,0 +1,27 @@
+<section id="skills" class="skills section">
+
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Habilidades</h2>
+    <p>Tecnologías y herramientas con las que trabajo.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row">
+
+      {% for grupo in perfil.habilidades %}
+        <div class="col-lg-6">
+          <div class="skills-category" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100 %}">
+            <h3>{{ grupo.titulo }}</h3>
+            <div class="skills-animation">
+              {% for habilidad in grupo.habilidades %}
+                {% include "landing/sections/_skill_item.html" with nombre=habilidad.nombre nivel=habilidad.nivel detalle=habilidad.detalle %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</section>

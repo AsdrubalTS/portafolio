@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ perfil.nombre }} | {{ perfil.titulo }}{% endblock %}
+{% block meta_description %}{{ perfil.descripcion }}{% endblock %}
+{% block body_class %}index-page{% endblock %}
+
+{% block content %}
+  {% include "landing/sections/_hero.html" %}
+  {% include "landing/sections/_about.html" %}
+  {% include "landing/sections/_stats.html" %}
+  {% include "landing/sections/_skills.html" %}
+  {% include "landing/sections/_resume.html" %}
+  {% include "landing/sections/_portfolio.html" %}
+  {% include "landing/sections/_contact.html" %}
+{% endblock %}

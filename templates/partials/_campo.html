@@ -1,0 +1,14 @@
+{# Renderiza un campo de formulario con el estilo de la plantilla y sus errores. #}
+{% if tipo == "textarea" %}
+  <textarea name="{{ campo.html_name }}" id="{{ campo.id_for_label }}" rows="6" maxlength="{{ campo.field.max_length }}"
+            class="form-control{% if campo.errors %} is-invalid{% endif %}" placeholder="{{ campo.label }}"
+            aria-label="{{ campo.label }}" required>{{ campo.value|default_if_none:"" }}</textarea>
+{% else %}
+  <input type="{{ tipo }}" name="{{ campo.html_name }}" id="{{ campo.id_for_label }}"
+         {% if campo.field.max_length %}maxlength="{{ campo.field.max_length }}"{% endif %}
+         class="form-control{% if campo.errors %} is-invalid{% endif %}" placeholder="{{ campo.label }}"
+         aria-label="{{ campo.label }}" value="{{ campo.value|default_if_none:'' }}" required>
+{% endif %}
+{% for error in campo.errors %}
+  <div class="invalid-feedback d-block">{{ error }}</div>
+{% endfor %}

@@ -1,0 +1,6 @@
+<div class="resume-item">
+  <h4>{{ item.titulo }}</h4>
+  {% if item.periodo %}<h5>{{ item.periodo }}</h5>{% endif %}
+  <p class="company"><i class="bi bi-building"></i> {{ item.institucion }}</p>
+  {% if item.detalle %}<p>{{ item.detalle }}</p>{% endif %}
+</div>

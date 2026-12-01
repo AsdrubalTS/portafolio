@@ -1,0 +1,26 @@
+<div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-{{ proyecto.categoria.slug }}">
+  <div class="portfolio-wrap">
+    <img src="{{ proyecto.imagen.url }}" class="img-fluid" alt="{{ proyecto.titulo }}" loading="lazy">
+    <div class="portfolio-info">
+      <div class="content">
+        <span class="category">{{ proyecto.categoria.nombre }}</span>
+        <h4>{{ proyecto.titulo }}</h4>
+        <p class="proyecto-resumen">{{ proyecto.resumen }}</p>
+        {% if proyecto.lista_tecnologias %}
+          <ul class="proyecto-tecnologias">
+            {% for tecnologia in proyecto.lista_tecnologias %}<li>{{ tecnologia }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        <div class="portfolio-links">
+          <a href="{{ proyecto.imagen.url }}" class="glightbox" title="{{ proyecto.titulo }}" aria-label="Ampliar imagen"><i class="bi bi-plus-lg"></i></a>
+          {% if proyecto.url_repositorio %}
+            <a href="{{ proyecto.url_repositorio }}" target="_blank" rel="noopener" title="Repositorio" aria-label="Ver repositorio"><i class="bi bi-github"></i></a>
+          {% endif %}
+          {% if proyecto.url_demo %}
+            <a href="{{ proyecto.url_demo }}" target="_blank" rel="noopener" title="Demo" aria-label="Ver demo"><i class="bi bi-box-arrow-up-right"></i></a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

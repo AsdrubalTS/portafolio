@@ -1,0 +1,42 @@
+{% load static %}
+<section id="hero" class="hero section">
+
+  <div class="background-elements">
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+          <div class="hero-text">
+            <h1>Porta<span class="accent-text">folio</span></h1>
+            <h2>{{ perfil.nombre }}</h2>
+            <p class="lead">Soy <span class="typed" data-typed-items="{{ perfil.roles_typed }}"></span></p>
+            <p class="description">{{ perfil.descripcion }}</p>
+
+            <div class="hero-actions">
+              <a href="#portfolio" class="btn btn-primary">Ver mis proyectos</a>
+              <a href="#contact" class="btn btn-outline">Contáctame</a>
+            </div>
+
+            {% include "partials/_redes.html" %}
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+          <div class="hero-visual">
+            <div class="profile-container">
+              <div class="profile-background"></div>
+              <img src="{% static 'img/profile/asdrubal-torres.webp' %}" alt="Foto de {{ perfil.nombre }}" class="profile-image">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>

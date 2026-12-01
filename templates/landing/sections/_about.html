@@ -1,0 +1,82 @@
+{% load static %}
+<section id="about" class="about section">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row">
+
+      <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-image">
+              <img src="{% static 'img/profile/asdrubal-torres.webp' %}" alt="Foto de {{ perfil.nombre }}" class="img-fluid">
+            </div>
+            <div class="profile-badge">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+          </div>
+
+          <div class="profile-content">
+            <h3>{{ perfil.nombre }}</h3>
+            <p class="profession">{{ perfil.titulo }}</p>
+
+            <div class="contact-links">
+              <a href="mailto:{{ perfil.email }}" class="contact-item">
+                <i class="bi bi-envelope"></i> {{ perfil.email }}
+              </a>
+              <span class="contact-item">
+                <i class="bi bi-geo-alt"></i> {{ perfil.ubicacion }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+        <div class="about-content">
+          <div class="section-header">
+            <span class="badge-text">Conóceme</span>
+            <h2>Convierto requerimientos en software mantenible</h2>
+          </div>
+
+          <div class="description">
+            {% for parrafo in perfil.resumen %}<p>{{ parrafo }}</p>{% endfor %}
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-row">
+              <div class="detail-item">
+                <span class="detail-label">Especialidad</span>
+                <span class="detail-value">{{ perfil.especialidad }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Stack principal</span>
+                <span class="detail-value">{{ perfil.stack_principal }}</span>
+              </div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-item">
+                <span class="detail-label">Formación</span>
+                <span class="detail-value">{{ perfil.formacion_corta }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Idiomas</span>
+                <span class="detail-value">{{ perfil.idiomas }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-section">
+            <a href="#resume" class="btn btn-primary">
+              <i class="bi bi-file-earmark-text"></i> Ver currículum
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="bi bi-chat-dots"></i> Hablemos
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
