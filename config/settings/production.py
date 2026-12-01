@@ -96,6 +96,14 @@ STORAGES = {
 
 MAILERS = {"default": _mailer_smtp()}
 
+# Con DEBUG=False Django no imprime los errores; así aparecen en los logs de Vercel.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "WARNING"},
+}
+
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True
