@@ -1,1 +1,7 @@
--r requirements/production.txt
+# Dependencias de producción. Vercel instala este archivo y no admite includes (-r).
+Django==6.1.3
+Pillow>=11.0
+dj-database-url>=3.1
+psycopg[binary]>=3.3
+django-storages[s3]>=1.14
+whitenoise>=6.12

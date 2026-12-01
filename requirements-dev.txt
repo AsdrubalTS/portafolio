@@ -1,0 +1,3 @@
+# Desarrollo local: producción + herramientas de calidad.
+-r requirements.txt
+ruff>=0.8

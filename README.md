@@ -16,7 +16,8 @@ apps/
   contacto/          Formulario, envío de correo (services.py) y vista POST
 templates/           base.html, partials/ y landing/sections/ (una plantilla por sección)
 static/              css/ (main.css de la plantilla + custom.css propio), js/, img/, vendor/
-requirements/        base.txt, development.txt, production.txt
+requirements.txt     Dependencias de producción (las instala Vercel)
+requirements-dev.txt Producción + herramientas de desarrollo (Ruff)
 ```
 
 Convenciones:
@@ -28,7 +29,7 @@ Convenciones:
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\pip install -r requirements/development.txt
+.\.venv\Scripts\pip install -r requirements-dev.txt
 .\.venv\Scripts\python manage.py migrate
 .\.venv\Scripts\python manage.py createsuperuser
 .\.venv\Scripts\python manage.py runserver
